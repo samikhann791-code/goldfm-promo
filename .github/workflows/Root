@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GOLD FM PROMO STATION</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#050505;
+    --panel:#0b0b0b;
+    --gold-1: #d4af37;   /* bright gold */
+    --gold-2: #c99f2e;   /* darker gold */
+    --muted: #b7a67b;
+    --glass: rgba(255,255,255,0.03);
+    --accent-glow: 0 6px 30px rgba(212,175,55,0.18);
+    --max-width: 1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(200,170,70,0.02), transparent),
+                radial-gradient(900px 400px at 90% 90%, rgba(180,140,40,0.02), transparent),
+                var(--bg);
+    color:#eee;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    padding-bottom:60px;
+  }
+
+  /* container */
+  .wrap{
+    max-width:var(--max-width);
+    margin:30px auto;
+    padding:24px;
+  }
+
+  /* header */
+  header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    margin-bottom:26px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    color:inherit;
+  }
+  .logo{
+    width:58px;height:58px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--gold-1),var(--gold-2));
+    box-shadow:var(--accent-glow);
+    display:grid;
+    place-items:center;
+    font-weight:800;
+    color:#07110a;
+    font-size:18px;
+  }
+  .brand h1{margin:0;font-size:18px;letter-spacing:1px}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+  nav{display:flex;gap:14px; align-items:center;}
+  nav a{
+    color:var(--muted);
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:13px;
+  }
+  nav a.cta{
+    background:linear-gradient(90deg, rgba(212,175,55,0.12), rgba(212,175,55,0.06));
+    color:var(--gold-1);
+    box-shadow:var(--accent-glow);
+    border:1px solid rgba(212,175,55,0.15);
+  }
+
+  /* hero */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:28px;
+    align-items:stretch;
+    margin-bottom:28px;
+  }
+  .hero-left{
+    padding:28px;
+    border-radius:14px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .eyebrow{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;margin-bottom:12px}
+  .hero-title{
+    font-size:38px;
+    line-height:1.02;
+    margin:0 0 12px 0;
+    color:linear-gradient(90deg,var(--gold-1),var(--gold-2));
+  }
+  .lead{
+    color:#d7caa0;
+    margin-bottom:18px;
+  }
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    padding:12px 16px;border-radius:10px;
+    background:transparent;border:1px solid rgba(212,175,55,0.12);
+    color:var(--gold-1);font-weight:700;text-decoration:none;font-size:14px;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:hover{transform:translateY(-4px);box-shadow:var(--accent-glow);}
+
+  /* promo card (right) */
+  .promo{
+    padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    border:1px solid rgba(255,255,255,0.02);
+    display:flex;flex-direction:column;gap:12px;align-items:stretch;
+  }
+  .promo .vinyl{
+    height:140px;border-radius:12px;background:linear-gradient(160deg,#111, #0b0b0b);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+  .vinyl::after{
+    content:'';position:absolute;width:250px;height:250px;border-radius:50%;
+    background:conic-gradient(from 90deg, rgba(212,175,55,0.08), transparent 20%);
+    filter:blur(18px);opacity:.85;
+  }
+  .vinyl img{width:92px;border-radius:50%;z-index:2}
+  .now{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+  .now small{color:var(--muted);font-weight:600}
+
+  /* section blocks */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:24px;
+  }
+  .card{
+    background:var(--panel);
+    border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.02);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  }
+  .dj{
+    display:flex;gap:12px;align-items:center;
+  }
+  .dj .avatar{width:68px;height:68px;border-radius:10px;background:linear-gradient(90deg,#222,#111);display:grid;place-items:center;font-weight:800}
+  .dj h3{margin:0;font-size:15px}
+  .dj p{margin:2px 0 0 0;color:var(--muted);font-size:13px}
+
+  /* audio list */
+  .track{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+  .track strong{font-size:14px}
+  .audio-wrap{display:flex;gap:8px;align-items:center;margin-left:auto}
+  audio{outline:none;width:160px}
+
+  /* schedule */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03)}
+  th{color:var(--muted);font-size:13px}
+
+  /* footer */
+  footer{margin-top:36px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .socials{display:flex;gap:8px}
+  .chip{padding:8px 10px;border-radius:8px;background:rgba(212,175,55,0.06);color:var(--gold-1);font-weight:700;border:1px solid rgba(212,175,55,0.12)}
+
+  /* small screens */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr; }
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .brand h1{font-size:16px}
+    .logo{width:48px;height:48px;font-size:16px}
+    .hero-title{font-size:28px}
+    audio{width:120px}
+  }
+
+  /* subtle animations */
+  .glow{
+    text-shadow: 0 0 12px rgba(212,175,55,0.18), 0 6px 30px rgba(212,175,55,0.06);
+    color:var(--gold-1);
+  }
+  .vinyl-rotate{
+    animation:spin 14s linear infinite;
+    transform-origin:center;
+  }
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <a class="brand" href="#">
+      <div class="logo">GF</div>
+      <div>
+        <h1>GOLD FM PROMO STATION</h1>
+        <p>Broadcast • Promos • DJ spotlight</p>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#shows">Shows</a>
+      <a href="#djs">DJs</a>
+      <a href="#promo">Promo Tracks</a>
+      <a class="cta" href="#contact">Get Promo</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="hero">
+    <div class="hero-left card">
+      <div class="eyebrow">NOW ON AIR</div>
+      <h2 class="hero-title glow">GOLD FM — Promo Hour</h2>
+      <p class="lead">Curated promos from resident DJs, exclusive drops and top mixes. Submit your track for a chance to be featured on air.</p>
+
+      <div class="hero-actions">
+        <a class="btn" href="#promo">Listen Promos</a>
+        <a class="btn" href="#submit">Submit Track</a>
+        <a class="btn" href="mailto:promos@goldfm.example">Email Promos</a>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+        <div style="flex:1">
+          <div style="color:var(--muted);font-size:13px;margin-bottom:6px">CURRENT SHOW</div>
+          <div style="font-weight:800">The Golden Hour — hosted by DJ AURUM</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Next: Midnight Mix • 00:00 — 02:00</div>
+        </div>
+        <div>
+          <div class="chip">LIVE</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="promo">
+      <div class="vinyl" aria-hidden="true">
+        <!-- replace the img src with a DJ or station logo -->
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect rx='16' width='100' height='100' fill='%23100' /><text x='50%' y='55%' font-size='20' text-anchor='middle' fill='%23d4af37' font-family='Poppins' font-weight='700'>GF</text></svg>"
+             alt="Gold FM Logo" class="vinyl-rotate">
+      </div>
+
+      <div class="now">
+        <div>
+          <div style="font-size:14px;font-weight:800">Now Playing</div>
+          <small>DJ AURUM — Golden Mix</small>
+        </div>
+        <div style="text-align:right;color:var(--muted)">
+          <div style="font-weight:800">04:28</div>
+          <small>Live</small>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <a class="btn" href="#promo">Open Playlist</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- main grid -->
+  <section class="grid" aria-label="main content">
+
+    <!-- DJs / Profiles -->
+    <div class="card" id="djs">
+      <h3 style="margin-top:0">Resident DJs</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+        <div class="dj">
+          <div class="avatar">A</div>
+          <div>
+            <h3>DJ AURUM</h3>
+            <p>Host of The Golden Hour — Melodic promos & progressive sets</p>
+          </div>
+        </div>
+
+        <div class="dj">
+          <div class="avatar">V</div>
+          <div>
+            <h3>VANITY V</h3>
+            <p>Late night techno & vinyl curator</p>
+          </div>
+        </div>
+
+        <div class="dj">
+          <div class="avatar">LX</div>
+          <div>
+            <h3>LEX GLOW</h3>
+            <p>Promos, edits and special remixes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- schedule -->
+    <div class="card" id="shows">
+      <h3 style="margin-top:0">Weekly Schedule</h3>
+      <div style="margin-top:12px">
+        <table aria-label="schedule">
+          <thead><tr><th>Day</th><th>Show</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>Mon</td><td>The Golden Hour — DJ AURUM</td><td>22:00 - 00:00</td></tr>
+            <tr><td>Tue</td><td>Vinyl Dreams — VANITY V</td><td>00:00 - 02:00</td></tr>
+            <tr><td>Fri</td><td>Promo Spotlight</td><td>20:00 - 22:00</td></tr>
+            <tr><td>Sat</td><td>Midnight Mix</td><td>00:00 - 03:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- promo tracks -->
+    <div class="card" id="promo">
+      <h3 style="margin-top:0">Promo Tracks</h3>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+        <!-- Track 1 -->
+        <div class="track">
+          <div>
+            <strong>Golden Mix (Preview)</strong><br>
+            <small style="color:var(--muted)">DJ AURUM</small>
+          </div>
+          <div class="audio-wrap">
+            <!-- Replace src="#" with your hosted mp3 -->
+            <audio controls preload="none">
+              <source src="#" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+        </div>
+
+        <!-- Track 2 -->
+        <div class="track">
+          <div>
+            <strong>Heatwave Edit</strong><br>
+            <small style="color:var(--muted)">VANITY V</small>
+          </div>
+          <div class="audio-wrap">
+            <audio controls preload="none">
+              <source src="#" type="audio/mpeg">
+            </audio>
+          </div>
+        </div>
+
+        <!-- Track 3 -->
+        <div class="track">
+          <div>
+            <strong>Midnight Promo (30s)</strong><br>
+            <small style="color:var(--muted)">LEX GLOW</small>
+          </div>
+          <div class="audio-wrap">
+            <audio controls preload="none">
+              <source src="#" type="audio/mpeg">
+            </audio>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- submit & contact -->
+  <section style="max-width:var(--max-width);margin:28px auto 0;padding:0 24px" id="submit">
+    <div class="card" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h3 style="margin-top:0">Submit a Promo</h3>
+        <p style="color:var(--muted);margin-top:6px">Send a link to your track (SoundCloud / Dropbox / Drive) and a short bio. We will review and contact selected promos.</p>
+      </div>
+
+      <form id="submitForm" style="min-width:260px;flex:1;display:flex;flex-direction:column;gap:8px">
+        <input name="name" placeholder="Your name / Artist" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+        <input name="email" type="email" placeholder="Email" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+        <input name="link" placeholder="Track link (SoundCloud / Dropbox / Drive)" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+        <textarea name="bio" placeholder="Short bio / notes" rows="3" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit"></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button type="submit" class="btn">Send Promo</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div>
+      <small>© <strong>GOLD FM PROMO STATION</strong> — Curated promos & broadcasts</small>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="socials" aria-hidden="true">
+        <!-- simple inline SVG icons -->
+        <a href="#" title="Instagram" aria-label="Instagram" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="transparent"/><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z" stroke="url(#g)" stroke-width="1.2"/></svg></a>
+        <a href="#" title="SoundCloud" aria-label="SoundCloud" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h3v6H3zM6 8h2v10H6zM9 10h1v8H9zM10 6h6a4 4 0 010 8H10z" fill="rgba(212,175,55,0.9)"/></svg></a>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:700">promos@goldfm.example</div>
+        <small style="color:var(--muted)">Press & partnerships</small>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Simple front-end: intercept submission and show a toast-like alert (no backend)
+  document.getElementById('submitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = this.name.value.trim() || 'Artist';
+    // Show a minimalist confirmation
+    const msg = document.createElement('div');
+    msg.textContent = name + ' — promo submitted. We will contact you (replace this with real backend).';
+    msg.style.position='fixed';
+    msg.style.right='18px';
+    msg.style.bottom='18px';
+    msg.style.padding='12px 16px';
+    msg.style.borderRadius='10px';
+    msg.style.background='linear-gradient(90deg, rgba(212,175,55,0.12), rgba(212,175,55,0.06))';
+    msg.style.color='var(--gold-1)';
+    msg.style.boxShadow='0 8px 30px rgba(0,0,0,0.6)';
+    msg.style.zIndex=9999;
+    document.body.appendChild(msg);
+    setTimeout(()=>msg.remove(),4200);
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
